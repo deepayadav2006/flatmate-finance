@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Back — Flatmate Finance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+    <div class="auth-layout">
+        <aside class="auth-brand-panel">
+            <a href="/login" class="brand-logo">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/>
+                        <circle cx="17" cy="13" r="1.25" fill="currentColor" stroke="none"/>
+                    </svg>
+                </span>
+                <div class="brand-copy">
+                    <span class="brand-name">Flatmate Finance</span>
+                    <span class="brand-tagline">Your money. Your clarity.</span>
+                </div>
+            </a>
+
+            <div class="brand-hero">
+                <span class="brand-eyebrow">Personal Finance Platform</span>
+                <h1>Calm, structured visibility into every account decision.</h1>
+                <p>Monitor cashflow, automate recurring expenses, set monthly budgets, and analyze category trends in one private workspace.</p>
+
+                <div class="brand-summary-box" aria-hidden="true">
+                    <div class="summary-row">
+                        <span class="summary-label">Monthly Budget Tracking</span>
+                        <span class="summary-value">62% allocated</span>
+                    </div>
+                    <div class="summary-bar">
+                        <div class="summary-bar-fill"></div>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Session Security</span>
+                        <span class="summary-value">JWT + HttpOnly Cookies</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="brand-footer">
+                <span><i class="fa-solid fa-shield-halved"></i> Bcrypt Password Hashing</span>
+                <span><i class="fa-solid fa-database"></i> Isolated MongoDB Workspace</span>
+            </div>
+        </aside>
+
+        <main class="auth-form-panel">
+            <div class="auth-card">
+                <a href="/login" class="mobile-brand">
+                    <span class="mobile-brand-mark" aria-hidden="true">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/>
+                            <circle cx="17" cy="13" r="1.25" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </span>
+                    <div class="brand-copy">
+                        <span class="brand-name">Flatmate Finance</span>
+                        <span class="brand-tagline" style="color:#64748B;">Your money. Your clarity.</span>
+                    </div>
+                </a>
+
+                <div class="auth-header">
+                    <h2>Welcome back</h2>
+                    <p>Sign in to Flatmate Finance to open your workspace.</p>
+                </div>
+
+                <div class="auth-alert" id="authAlert" hidden role="alert"></div>
+
+                <form id="loginForm" class="auth-form" novalidate>
+                    <div class="form-field">
+                        <label for="email">Email address</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                        <span class="field-error" id="emailError"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <div class="field-label-row">
+                            <label for="password">Password</label>
+                            <a href="/forgot-password" class="text-link">Forgot password?</a>
+                        </div>
+                        <div class="input-wrap">
+                            <input type="password" id="password" name="password" class="has-toggle" placeholder="Enter your password" autocomplete="current-password" required>
+                            <button type="button" class="password-toggle" data-toggle-target="password" aria-label="Show password">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="field-error" id="passwordError"></span>
+                    </div>
+
+                    <div class="remember-row">
+                        <label class="checkbox-label" for="rememberMe">
+                            <input type="checkbox" id="rememberMe" name="rememberMe">
+                            <span>Remember me for 30 days</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span class="btn-spinner" id="submitSpinner" hidden></span>
+                        <span id="submitBtnText">Sign In</span>
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    New to Flatmate Finance? <a href="/signup">Create an account</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/auth.js"></script>
+</body>
+</html>

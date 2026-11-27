@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account — Flatmate Finance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+    <div class="auth-layout">
+        <aside class="auth-brand-panel">
+            <a href="/login" class="brand-logo">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/>
+                        <circle cx="17" cy="13" r="1.25" fill="currentColor" stroke="none"/>
+                    </svg>
+                </span>
+                <div class="brand-copy">
+                    <span class="brand-name">Flatmate Finance</span>
+                    <span class="brand-tagline">Your money. Your clarity.</span>
+                </div>
+            </a>
+
+            <div class="brand-hero">
+                <span class="brand-eyebrow">Private Financial Workspace</span>
+                <h1>Built for disciplined everyday budgeting.</h1>
+                <p>Register your account to track transactions, automate recurring bills, and inspect real-time blue-and-white financial analytics.</p>
+
+                <div class="brand-summary-box" aria-hidden="true">
+                    <div class="summary-row">
+                        <span class="summary-label">Per-User Isolation</span>
+                        <span class="summary-value">Private MongoDB Scope</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Automation</span>
+                        <span class="summary-value">Recurring Rules &amp; Alerts</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="brand-footer">
+                <span><i class="fa-solid fa-lock"></i> HttpOnly JWT Cookies</span>
+                <span><i class="fa-solid fa-file-csv"></i> CSV &amp; JSON Data Export</span>
+            </div>
+        </aside>
+
+        <main class="auth-form-panel">
+            <div class="auth-card">
+                <a href="/login" class="mobile-brand">
+                    <span class="mobile-brand-mark" aria-hidden="true">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/>
+                            <circle cx="17" cy="13" r="1.25" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </span>
+                    <div class="brand-copy">
+                        <span class="brand-name">Flatmate Finance</span>
+                        <span class="brand-tagline" style="color:#64748B;">Your money. Your clarity.</span>
+                    </div>
+                </a>
+
+                <div class="auth-header">
+                    <h2>Create your account</h2>
+                    <p>Set up your Flatmate Finance profile in seconds.</p>
+                </div>
+
+                <div class="auth-alert" id="authAlert" hidden role="alert"></div>
+
+                <form id="signupForm" class="auth-form" novalidate>
+                    <div class="form-field">
+                        <label for="name">Full name</label>
+                        <input type="text" id="name" name="name" placeholder="Rohan Sharma" autocomplete="name" required>
+                        <span class="field-error" id="nameError"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="email">Email address</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                        <span class="field-error" id="emailError"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="password">Password</label>
+                        <div class="input-wrap">
+                            <input type="password" id="password" name="password" class="has-toggle" placeholder="Create a strong password" autocomplete="new-password" required>
+                            <button type="button" class="password-toggle" data-toggle-target="password" aria-label="Show password">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="field-error" id="passwordError"></span>
+
+                        <!-- Password Strength Guidance -->
+                        <div class="strength-box" id="strengthBox">
+                            <div class="strength-header">
+                                <span>Password strength</span>
+                                <span id="strengthLabel">Weak</span>
+                            </div>
+                            <div class="strength-bars" aria-hidden="true">
+                                <span class="strength-bar" id="sBar1"></span>
+                                <span class="strength-bar" id="sBar2"></span>
+                                <span class="strength-bar" id="sBar3"></span>
+                                <span class="strength-bar" id="sBar4"></span>
+                            </div>
+                            <ul class="strength-rules">
+                                <li id="ruleLength"><i class="fa-regular fa-circle"></i> 8+ characters</li>
+                                <li id="ruleUpper"><i class="fa-regular fa-circle"></i> Uppercase letter</li>
+                                <li id="ruleNumber"><i class="fa-regular fa-circle"></i> Number</li>
+                                <li id="ruleSpecial"><i class="fa-regular fa-circle"></i> Symbol (!@#$...)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="confirmPassword">Confirm password</label>
+                        <div class="input-wrap">
+                            <input type="password" id="confirmPassword" name="confirmPassword" class="has-toggle" placeholder="Re-enter password" autocomplete="new-password" required>
+                            <button type="button" class="password-toggle" data-toggle-target="confirmPassword" aria-label="Show confirm password">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="field-error" id="confirmPasswordError"></span>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span class="btn-spinner" id="submitSpinner" hidden></span>
+                        <span id="submitBtnText">Create Account</span>
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    Already have an account? <a href="/login">Sign in</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/auth.js"></script>
+</body>
+</html>

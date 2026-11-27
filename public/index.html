@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flatmate Finance — Your money. Your clarity.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-shell">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+            <div class="sidebar-header">
+                <a href="#overview" class="brand" data-view-link="overview">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/>
+                            <circle cx="17" cy="13" r="1.25" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </span>
+                    <div class="brand-copy">
+                        <span class="brand-name">Flatmate Finance</span>
+                        <span class="brand-tagline">Your money. Your clarity.</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Primary">
+                <span class="nav-label">Workspace</span>
+                <ul>
+                    <li>
+                        <a href="#overview" class="nav-link active" data-view-link="overview">
+                            <i class="fa-solid fa-table-columns"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#transactions" class="nav-link" data-view-link="transactions">
+                            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                            <span>Transactions</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#budgets" class="nav-link" data-view-link="budgets">
+                            <i class="fa-solid fa-sliders"></i>
+                            <span>Budgets</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#analytics" class="nav-link" data-view-link="analytics">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#settings" class="nav-link" data-view-link="settings">
+                            <i class="fa-solid fa-gear"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-card">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="user-meta">
+                        <span class="user-name" id="userNameDisplay">Loading...</span>
+                        <span class="user-email" id="userEmailDisplay"></span>
+                    </div>
+                    <button type="button" class="icon-btn logout-btn" id="logoutBtn" title="Sign out" aria-label="Sign out">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    </button>
+                </div>
+
+                <div class="theme-row">
+                    <span class="theme-label">
+                        <i class="fa-regular fa-moon" id="themeIconSidebar"></i>
+                        <span>Dark mode</span>
+                    </span>
+                    <label class="toggle-switch" for="themeToggleCheckbox">
+                        <input type="checkbox" id="themeToggleCheckbox" aria-label="Toggle dark mode">
+                        <span class="toggle-track"></span>
+                    </label>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="main-wrapper">
+            <!-- Top Bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <h1 class="page-title" id="viewPageTitle">Dashboard</h1>
+                        <p class="page-subtitle" id="periodSubtitle">Reporting period</p>
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+                    <div class="month-picker-wrap">
+                        <label for="periodMonthInput" class="sr-only">Reporting Month</label>
+                        <input type="month" id="periodMonthInput" class="month-input" title="Select reporting month">
+                    </div>
+
+                    <!-- Notifications Bell -->
+                    <div class="notif-wrap">
+                        <button type="button" class="icon-btn" id="notifToggleBtn" aria-label="Notifications" aria-expanded="false">
+                            <i class="fa-regular fa-bell"></i>
+                            <span class="notif-badge" id="notifCountBadge" hidden>0</span>
+                        </button>
+                        <div class="notif-dropdown" id="notifDropdown" hidden role="region" aria-label="Notifications">
+                            <div class="notif-header">
+                                <span>Notifications</span>
+                                <button type="button" class="link-btn" id="markAllReadBtn">Dismiss all</button>
+                            </div>
+                            <div class="notif-list" id="notifList">
+                                <p class="notif-empty">No active alerts.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle dark or light mode" title="Toggle theme">
+                        <i class="fa-regular fa-moon" id="themeIcon"></i>
+                    </button>
+
+                    <button type="button" class="btn btn-primary" id="openAddTxModalBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add Transaction</span>
+                    </button>
+                </div>
+            </header>
+
+            <main class="content-area">
+                <!-- Demo Account Banner (only shown if user.isDemo === true) -->
+                <div class="demo-banner" id="demoModeBanner" hidden>
+                    <div>
+                        <strong>Demo Account Active</strong>
+                        <span>You are viewing isolated sample data for portfolio evaluation. Your data is separate from real user accounts.</span>
+                    </div>
+                </div>
+
+                <!-- Budget Alert Banner (shown on Dashboard/Budgets when >=80% or >100%) -->
+                <div class="alert-banner" id="budgetExceededBanner" hidden role="alert">
+                    <div class="alert-icon">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                    </div>
+                    <div class="alert-body">
+                        <strong id="budgetAlertTitle">Budget limit notice</strong>
+                        <p id="budgetAlertDesc"></p>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-secondary" data-view-jump="budgets">Manage Budget</button>
+                </div>
+
+                <!-- ==================== VIEW 1: OVERVIEW (MAIN DASHBOARD) ==================== -->
+                <section class="view-section active" id="view-overview" data-view="overview">
+                    <div class="kpi-grid">
+                        <article class="kpi-card">
+                            <div class="kpi-head">
+                                <span class="kpi-label">Total Balance</span>
+                                <span class="kpi-meta">All-time net</span>
+                            </div>
+                            <div class="kpi-value tabular" id="balance">₹0.00</div>
+                            <div class="kpi-foot">Net cash position across all records</div>
+                        </article>
+
+                        <article class="kpi-card">
+                            <div class="kpi-head">
+                                <span class="kpi-label">Monthly Income</span>
+                                <span class="kpi-pill pill-blue" id="incomeCountBadge">0 entries</span>
+                            </div>
+                            <div class="kpi-value tabular text-blue" id="monthlyIncome">₹0.00</div>
+                            <div class="kpi-foot">Inflows for selected month</div>
+                        </article>
+
+                        <article class="kpi-card">
+                            <div class="kpi-head">
+                                <span class="kpi-label">Monthly Expenses</span>
+                                <span class="kpi-pill pill-navy" id="expenseCountBadge">0 entries</span>
+                            </div>
+                            <div class="kpi-value tabular" id="monthlyExpenses">₹0.00</div>
+                            <div class="kpi-foot">Outflows for selected month</div>
+                        </article>
+
+                        <article class="kpi-card">
+                            <div class="kpi-head">
+                                <span class="kpi-label">Remaining Budget</span>
+                                <span class="kpi-meta tabular" id="budgetPercentLabel">0% used</span>
+                            </div>
+                            <div class="kpi-value tabular" id="remainingBudget">₹0.00</div>
+                            <div class="progress-track" aria-label="Monthly budget progress">
+                                <div class="progress-fill" id="overallBudgetProgressBar" style="width: 0%"></div>
+                            </div>
+                            <div class="kpi-foot">Monthly limit: <span id="totalBudgetDisplay" class="tabular">₹0.00</span></div>
+                        </article>
+                    </div>
+
+                    <div class="overview-charts-grid">
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Monthly Spending &amp; Income</h3>
+                                    <p class="panel-sub">Last 6 recorded months</p>
+                                </div>
+                                <button type="button" class="link-btn" data-view-jump="analytics">Full Analytics</button>
+                            </div>
+                            <div class="chart-box">
+                                <canvas id="overviewBarChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Expense Categories</h3>
+                                    <p class="panel-sub">Selected month breakdown</p>
+                                </div>
+                            </div>
+                            <div class="doughnut-layout">
+                                <div class="chart-box chart-box-doughnut">
+                                    <canvas id="overviewDoughnutChart"></canvas>
+                                </div>
+                                <div class="category-breakdown-list" id="overviewCategoryList"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel table-panel">
+                        <div class="panel-header with-padding">
+                            <div>
+                                <h3>Recent Transactions</h3>
+                                <p class="panel-sub">Latest activity recorded in your account</p>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-secondary" data-view-jump="transactions">View All</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Category</th>
+                                        <th>Type</th>
+                                        <th class="text-right">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentTransactionsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 2: TRANSACTIONS & RECURRING ==================== -->
+                <section class="view-section" id="view-transactions" data-view="transactions" hidden>
+                    <div class="subtabs-bar">
+                        <div class="subtabs">
+                            <button type="button" class="subtab-btn active" data-tx-tab="ledger">All Transactions</button>
+                            <button type="button" class="subtab-btn" data-tx-tab="recurring">Recurring Rules</button>
+                        </div>
+                        <div class="subtab-actions">
+                            <button type="button" class="btn btn-secondary" id="exportCsvBtn">
+                                <i class="fa-solid fa-download"></i>
+                                <span>Export CSV</span>
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="openAddRecurringBtn" hidden>
+                                <i class="fa-solid fa-rotate"></i>
+                                <span>New Recurring Rule</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tab 1: Paginated Ledger -->
+                    <div id="txLedgerTab">
+                        <div class="panel table-panel">
+                            <div class="filters-toolbar">
+                                <div class="search-wrap">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    <input type="text" id="searchInput" placeholder="Search description or category..." aria-label="Search transactions">
+                                    <button type="button" id="clearSearchBtn" class="clear-btn" hidden aria-label="Clear search">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+
+                                <div class="filters-group">
+                                    <select id="filterType" aria-label="Filter by type">
+                                        <option value="all">All Types</option>
+                                        <option value="income">Income</option>
+                                        <option value="expense">Expense</option>
+                                    </select>
+
+                                    <select id="filterCategory" aria-label="Filter by category">
+                                        <option value="all">All Categories</option>
+                                        <option value="Food">Food</option>
+                                        <option value="Shopping">Shopping</option>
+                                        <option value="Transport">Transport</option>
+                                        <option value="Bills">Bills</option>
+                                        <option value="Entertainment">Entertainment</option>
+                                        <option value="Health">Health</option>
+                                        <option value="Education">Education</option>
+                                        <option value="Travel">Travel</option>
+                                        <option value="Salary">Salary</option>
+                                        <option value="Freelance">Freelance</option>
+                                        <option value="Investments">Investments</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+
+                                    <div class="date-range-group">
+                                        <input type="date" id="filterStartDate" aria-label="Start date" title="From date">
+                                        <span class="date-sep">to</span>
+                                        <input type="date" id="filterEndDate" aria-label="End date" title="To date">
+                                    </div>
+
+                                    <select id="sortBy" aria-label="Sort transactions">
+                                        <option value="date-desc">Newest First</option>
+                                        <option value="date-asc">Oldest First</option>
+                                        <option value="amount-desc">Highest Amount</option>
+                                        <option value="amount-asc">Lowest Amount</option>
+                                    </select>
+
+                                    <button type="button" class="btn btn-ghost btn-sm" id="resetFiltersBtn">Reset</button>
+                                </div>
+                            </div>
+
+                            <div class="loading-bar" id="tableLoadingState" hidden>
+                                <span class="spinner"></span>
+                                <span>Loading transactions...</span>
+                            </div>
+
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Description</th>
+                                            <th>Category</th>
+                                            <th>Type</th>
+                                            <th class="text-right">Amount</th>
+                                            <th class="text-right">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="transactionTableBody"></tbody>
+                                </table>
+                            </div>
+
+                            <div class="empty-state" id="transactionsEmptyState" hidden>
+                                <i class="fa-regular fa-folder-open"></i>
+                                <h4>No matching transactions</h4>
+                                <p>Adjust your search or date range, or record a new transaction.</p>
+                                <button type="button" class="btn btn-primary btn-sm" id="emptyAddBtn">Add Transaction</button>
+                            </div>
+
+                            <div class="pagination-bar" id="paginationBar">
+                                <span class="pagination-info tabular" id="paginationInfo">Showing 0 of 0</span>
+                                <div class="pagination-controls">
+                                    <button type="button" class="btn btn-sm btn-secondary" id="prevPageBtn" disabled>Previous</button>
+                                    <span class="page-indicator tabular" id="pageIndicator">Page 1 of 1</span>
+                                    <button type="button" class="btn btn-sm btn-secondary" id="nextPageBtn" disabled>Next</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Recurring Transactions -->
+                    <div id="txRecurringTab" hidden>
+                        <div class="panel table-panel">
+                            <div class="panel-header with-padding">
+                                <div>
+                                    <h3>Automated Recurring Rules</h3>
+                                    <p class="panel-sub">Scheduled weekly, monthly, or yearly entries with duplicate-safe processing</p>
+                                </div>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Description</th>
+                                            <th>Category</th>
+                                            <th>Frequency</th>
+                                            <th>Next Run</th>
+                                            <th>Status</th>
+                                            <th class="text-right">Amount</th>
+                                            <th class="text-right">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recurringTableBody"></tbody>
+                                </table>
+                            </div>
+                            <div class="empty-state" id="recurringEmptyState" hidden>
+                                <i class="fa-solid fa-rotate"></i>
+                                <h4>No recurring rules configured</h4>
+                                <p>Automate rent, utility bills, subscriptions, or monthly salary deposits.</p>
+                                <button type="button" class="btn btn-primary btn-sm" id="emptyRecurringAddBtn">Create Recurring Rule</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 3: BUDGETS ==================== -->
+                <section class="view-section" id="view-budgets" data-view="budgets" hidden>
+                    <div class="budget-grid">
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Monthly Budget Configuration</h3>
+                                    <p class="panel-sub" id="budgetPeriodLabel">Selected month</p>
+                                </div>
+                            </div>
+
+                            <form id="overallBudgetForm" class="inline-form">
+                                <div class="field-group flex-1">
+                                    <label for="overallBudgetInput">Monthly Budget Amount</label>
+                                    <input type="number" id="overallBudgetInput" placeholder="50000" min="0" step="100" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary" id="saveOverallBudgetBtn">Save Budget</button>
+                            </form>
+
+                            <div class="budget-summary-box" id="budgetPageSummary">
+                                <div class="budget-stat-row">
+                                    <span>Spent this month</span>
+                                    <strong class="tabular" id="budgetPageSpent">₹0.00</strong>
+                                </div>
+                                <div class="budget-stat-row">
+                                    <span>Remaining budget</span>
+                                    <strong class="tabular" id="budgetPageRemaining">₹0.00</strong>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill" id="budgetPageProgressBar" style="width: 0%"></div>
+                                </div>
+                                <span class="panel-sub tabular" id="budgetPagePctNote">0% of monthly budget used</span>
+                            </div>
+
+                            <hr class="divider">
+
+                            <div class="panel-header compact">
+                                <div>
+                                    <h3>Category Spending Cap</h3>
+                                    <p class="panel-sub">Set an optional monthly cap per category</p>
+                                </div>
+                            </div>
+                            <form id="categoryBudgetForm" class="category-budget-form">
+                                <div class="field-row">
+                                    <div class="field-group">
+                                        <label for="budgetCategory">Category</label>
+                                        <select id="budgetCategory" required>
+                                            <option value="Food">Food</option>
+                                            <option value="Shopping">Shopping</option>
+                                            <option value="Transport">Transport</option>
+                                            <option value="Bills">Bills</option>
+                                            <option value="Entertainment">Entertainment</option>
+                                            <option value="Health">Health</option>
+                                            <option value="Education">Education</option>
+                                            <option value="Travel">Travel</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="field-group">
+                                        <label for="budgetAmount">Limit</label>
+                                        <input type="number" id="budgetAmount" placeholder="10000" min="0" step="100" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-secondary">Update Category Limit</button>
+                            </form>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Category Progress &amp; Breakdown</h3>
+                                    <p class="panel-sub">Actual expenses vs. configured category caps</p>
+                                </div>
+                            </div>
+                            <div id="budgetList" class="budget-progress-list"></div>
+                        </div>
+                    </div>
+
+                    <div class="panel table-panel" style="margin-top: 18px;">
+                        <div class="panel-header with-padding">
+                            <div>
+                                <h3>Monthly Budget History</h3>
+                                <p class="panel-sub">Historical budget targets compared against actual expenses</p>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Month</th>
+                                        <th class="text-right">Budgeted</th>
+                                        <th class="text-right">Actual Spent</th>
+                                        <th class="text-right">Remaining</th>
+                                        <th class="text-right">Utilization</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="budgetHistoryBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 4: ANALYTICS ==================== -->
+                <section class="view-section" id="view-analytics" data-view="analytics" hidden>
+                    <div class="insights-grid">
+                        <div class="insight-card">
+                            <span class="insight-label">Selected Month Spend</span>
+                            <div class="insight-value tabular" id="currentMonthSpend">₹0.00</div>
+                            <span class="insight-note" id="currentMonthLabel">—</span>
+                        </div>
+                        <div class="insight-card">
+                            <span class="insight-label">Daily Average Spend</span>
+                            <div class="insight-value tabular" id="dailyAverageSpend">₹0.00</div>
+                            <span class="insight-note">Average outflow per day</span>
+                        </div>
+                        <div class="insight-card">
+                            <span class="insight-label">Top Expense Category</span>
+                            <div class="insight-value" id="topExpenseCategory">None</div>
+                            <span class="insight-note tabular" id="topExpenseAmount">₹0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="analytics-grid">
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Monthly Spending Trend</h3>
+                                    <p class="panel-sub">Outflow trajectory over recorded months</p>
+                                </div>
+                            </div>
+                            <div class="chart-box">
+                                <canvas id="analyticsTrendChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Income vs. Expenses</h3>
+                                    <p class="panel-sub">Monthly cashflow comparison</p>
+                                </div>
+                            </div>
+                            <div class="chart-box">
+                                <canvas id="analyticsBarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-bottom-grid">
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Category Spending Breakdown</h3>
+                                    <p class="panel-sub">Selected month expense distribution</p>
+                                </div>
+                            </div>
+                            <div class="doughnut-layout">
+                                <div class="chart-box chart-box-doughnut">
+                                    <canvas id="analyticsDoughnutChart"></canvas>
+                                </div>
+                                <div class="category-breakdown-list" id="analyticsCategoryList"></div>
+                            </div>
+                        </div>
+
+                        <div class="panel table-panel">
+                            <div class="panel-header with-padding">
+                                <div>
+                                    <h3>Monthly Financial Summaries</h3>
+                                    <p class="panel-sub">Aggregated directly from MongoDB records</p>
+                                </div>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Month</th>
+                                            <th class="text-right">Income</th>
+                                            <th class="text-right">Expenses</th>
+                                            <th class="text-right">Net Savings</th>
+                                            <th class="text-right">Savings Rate</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="monthlyTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 5: SETTINGS ==================== -->
+                <section class="view-section" id="view-settings" data-view="settings" hidden>
+                    <div class="settings-grid">
+                        <!-- Profile Settings -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>User Profile</h3>
+                                    <p class="panel-sub">Manage your account identity details</p>
+                                </div>
+                            </div>
+                            <form id="profileForm" class="stacked-form">
+                                <div class="field-group">
+                                    <label for="settingsName">Full name</label>
+                                    <input type="text" id="settingsName" required minlength="2" maxlength="80">
+                                </div>
+                                <div class="field-group">
+                                    <label for="settingsEmail">Email address</label>
+                                    <input type="email" id="settingsEmail" required>
+                                </div>
+                                <div class="form-end">
+                                    <button type="submit" class="btn btn-primary" id="saveProfileBtn">Save Profile</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Preferences -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Preferences</h3>
+                                    <p class="panel-sub">Currency display and interface theme</p>
+                                </div>
+                            </div>
+                            <form id="preferencesForm" class="stacked-form">
+                                <div class="field-group">
+                                    <label for="settingsCurrency">Currency</label>
+                                    <select id="settingsCurrency">
+                                        <option value="INR">INR (₹) — Indian Rupee</option>
+                                        <option value="USD">USD ($) — US Dollar</option>
+                                        <option value="EUR">EUR (€) — Euro</option>
+                                        <option value="GBP">GBP (£) — British Pound</option>
+                                    </select>
+                                </div>
+                                <div class="field-group">
+                                    <label for="settingsTheme">Theme Appearance</label>
+                                    <select id="settingsTheme">
+                                        <option value="light">Light Mode (Blue &amp; White)</option>
+                                        <option value="dark">Dark Mode (Deep Navy)</option>
+                                    </select>
+                                </div>
+                                <div class="form-end">
+                                    <button type="submit" class="btn btn-primary" id="savePreferencesBtn">Save Preferences</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Security / Change Password -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Security</h3>
+                                    <p class="panel-sub">Update your account password</p>
+                                </div>
+                            </div>
+                            <form id="changePasswordForm" class="stacked-form">
+                                <div class="field-group">
+                                    <label for="currentPasswordInput">Current password</label>
+                                    <input type="password" id="currentPasswordInput" required>
+                                </div>
+                                <div class="field-group">
+                                    <label for="newPasswordInput">New password</label>
+                                    <input type="password" id="newPasswordInput" minlength="8" placeholder="Minimum 8 characters" required>
+                                </div>
+                                <div class="field-group">
+                                    <label for="confirmNewPasswordInput">Confirm new password</label>
+                                    <input type="password" id="confirmNewPasswordInput" minlength="8" required>
+                                </div>
+                                <div class="form-end">
+                                    <button type="submit" class="btn btn-secondary" id="changePasswordBtn">Update Password</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Data Management & Session -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Data Management &amp; Session</h3>
+                                    <p class="panel-sub">Export your records or sign out of your session</p>
+                                </div>
+                            </div>
+                            <div class="data-actions-stack">
+                                <div class="data-action-row">
+                                    <div>
+                                        <strong>Export Transactions (CSV)</strong>
+                                        <p class="panel-sub">Download all transactions as a spreadsheet-ready CSV file.</p>
+                                    </div>
+                                    <button type="button" class="btn btn-secondary btn-sm" id="settingsExportCsvBtn">Export CSV</button>
+                                </div>
+                                <div class="data-action-row">
+                                    <div>
+                                        <strong>Full Account Backup (JSON)</strong>
+                                        <p class="panel-sub">Download transactions, budgets, and recurring rules as JSON.</p>
+                                    </div>
+                                    <button type="button" class="btn btn-secondary btn-sm" id="settingsExportJsonBtn">Export JSON</button>
+                                </div>
+                                <div class="data-action-row">
+                                    <div>
+                                        <strong>Sign Out</strong>
+                                        <p class="panel-sub">End your current authenticated session.</p>
+                                    </div>
+                                    <button type="button" class="btn btn-primary btn-sm" id="settingsLogoutBtn">Log Out</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add / Edit Transaction Modal -->
+    <div class="modal-backdrop" id="transactionModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modalTitle">Add Transaction</h3>
+                    <p id="modalSubtitle">Record a new financial entry</p>
+                </div>
+                <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="transactionForm" class="modal-form">
+                <input type="hidden" id="editTransactionId" value="">
+                <div class="field-group">
+                    <label>Transaction Type</label>
+                    <div class="segmented-control" role="group" aria-label="Transaction type">
+                        <button type="button" class="segment-btn active" data-type="expense" id="typeExpenseBtn">Expense</button>
+                        <button type="button" class="segment-btn" data-type="income" id="typeIncomeBtn">Income</button>
+                    </div>
+                    <input type="hidden" id="type" value="expense">
+                </div>
+
+                <div class="field-group">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" placeholder="e.g. Monthly Rent, Grocery Market" maxlength="200" required>
+                </div>
+
+                <div class="field-row">
+                    <div class="field-group">
+                        <label for="amount">Amount</label>
+                        <input type="number" id="amount" placeholder="0.00" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <optgroup label="Expenses">
+                            <option value="Food">Food</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Health">Health</option>
+                            <option value="Education">Education</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Other">Other</option>
+                        </optgroup>
+                        <optgroup label="Income">
+                            <option value="Salary">Salary</option>
+                            <option value="Freelance">Freelance</option>
+                            <option value="Investments">Investments</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="submitTransactionBtn">
+                        <span id="submitBtnText">Save Transaction</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add / Edit Recurring Rule Modal -->
+    <div class="modal-backdrop" id="recurringModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="recurringModalTitle">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <h3 id="recurringModalTitle">New Recurring Rule</h3>
+                    <p>Schedule an automated weekly, monthly, or yearly entry</p>
+                </div>
+                <button type="button" class="icon-btn" id="closeRecurringModalBtn" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="recurringForm" class="modal-form">
+                <input type="hidden" id="editRecurringId" value="">
+                <div class="field-group">
+                    <label>Type</label>
+                    <div class="segmented-control" role="group" aria-label="Recurring transaction type">
+                        <button type="button" class="segment-btn active" data-rec-type="expense" id="recTypeExpenseBtn">Expense</button>
+                        <button type="button" class="segment-btn" data-rec-type="income" id="recTypeIncomeBtn">Income</button>
+                    </div>
+                    <input type="hidden" id="recType" value="expense">
+                </div>
+
+                <div class="field-group">
+                    <label for="recDescription">Description</label>
+                    <input type="text" id="recDescription" placeholder="e.g. Apartment Rent, Fiber Internet" maxlength="200" required>
+                </div>
+
+                <div class="field-row">
+                    <div class="field-group">
+                        <label for="recAmount">Amount</label>
+                        <input type="number" id="recAmount" placeholder="0.00" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="recFrequency">Frequency</label>
+                        <select id="recFrequency" required>
+                            <option value="monthly">Monthly</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="yearly">Yearly</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field-group">
+                        <label for="recCategory">Category</label>
+                        <select id="recCategory" required>
+                            <option value="Bills">Bills</option>
+                            <option value="Food">Food</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Health">Health</option>
+                            <option value="Education">Education</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Salary">Salary</option>
+                            <option value="Freelance">Freelance</option>
+                            <option value="Investments">Investments</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label for="recStartDate">Start Date</label>
+                        <input type="date" id="recStartDate" required>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelRecurringModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="submitRecurringBtn">
+                        <span id="submitRecurringText">Save Rule</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-backdrop" id="deleteModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-header">
+                <h3 id="deleteModalTitle">Confirm Deletion</h3>
+                <button type="button" class="icon-btn" id="closeDeleteModalBtn" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete <strong id="deleteTargetName">this item</strong>? This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+                <button type="button" class="btn btn-primary" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
